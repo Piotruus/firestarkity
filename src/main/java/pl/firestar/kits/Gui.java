@@ -152,7 +152,7 @@ public class Gui {
 
     public void openAdminMain(Player p) {
         GuiHolder h = new GuiHolder(GuiHolder.Type.ADMIN_MAIN, null);
-        Inventory inv = create(h, 54, "&8Panel zestawów");
+        Inventory inv = create(h, 54, Util.sc("&8Panel zestawów"));
         fill(inv);
 
         int i = 0;
@@ -161,29 +161,29 @@ public class Gui {
             inv.setItem(ADMIN_KIT_SLOTS[i++], adminKitIcon(k));
         }
 
-        inv.setItem(46, Util.item(Material.NAME_TAG, "&a&lNowy zestaw",
-                "&7Kliknij, aby utworzyć nowy zestaw."));
+        inv.setItem(46, Util.item(Material.NAME_TAG, Util.sc("&a&lNowy zestaw"),
+                Util.sc("&7Kliknij, aby utworzyć nowy zestaw.")));
         boolean on = km().isEnabled();
         inv.setItem(48, Util.item(on ? Material.LIME_DYE : Material.RED_DYE,
-                on ? "&aZestawy: WŁĄCZONE" : "&cZestawy: WYŁĄCZONE",
-                "&7Kliknij, aby " + (on ? "wyłączyć" : "włączyć") + " odbieranie zestawów."));
-        inv.setItem(50, Util.item(Material.CLOCK, "&eReset wszystkich cooldownów",
-                "&7Kliknij z &fSHIFT&7, aby zresetować", "&7cooldowny wszystkim graczom."));
-        inv.setItem(52, Util.item(Material.REPEATER, "&bPrzeładuj",
-                "&7Przeładowuje config.yml i kits.yml."));
+                on ? Util.sc("&aZestawy: WŁĄCZONE") : Util.sc("&cZestawy: WYŁĄCZONE"),
+                Util.sc("&7Kliknij, aby ") + (on ? Util.sc("wyłączyć") : Util.sc("włączyć")) + Util.sc(" odbieranie zestawów.")));
+        inv.setItem(50, Util.item(Material.CLOCK, Util.sc("&eReset wszystkich cooldownów"),
+                Util.sc("&7Kliknij z &fSHIFT&7, aby zresetować"), Util.sc("&7cooldowny wszystkim graczom.")));
+        inv.setItem(52, Util.item(Material.REPEATER, Util.sc("&bPrzeładuj"),
+                Util.sc("&7Przeładowuje config.yml i kits.yml.")));
         p.openInventory(inv);
     }
 
     private ItemStack adminKitIcon(Kit k) {
         String cd = k.cooldown < 0 ? "jednorazowy" : (k.cooldown == 0 ? "brak" : Util.time(k.cooldown));
-        return Util.item(k.material, "&e" + k.id + " &8[" + k.rank + "&8]",
-                "&7Status: " + (k.enabled ? "&aWłączony" : "&cWyłączony"),
-                "&7Slot: &f" + k.slot,
-                "&7Cooldown: &f" + cd,
-                "&7Permisja: &f" + (k.permission.isEmpty() ? "brak" : k.permission),
-                "&7Przedmiotów: &f" + k.items.size(),
+        return Util.item(k.material, Util.sc("&e") + k.id + " &8[" + k.rank + "&8]",
+                Util.sc("&7Status: ") + (k.enabled ? Util.sc("&aWłączony") : Util.sc("&cWyłączony")),
+                Util.sc("&7Slot: &f") + k.slot,
+                Util.sc("&7Cooldown: &f") + cd,
+                Util.sc("&7Permisja: &f") + (k.permission.isEmpty() ? Util.sc("brak") : k.permission),
+                Util.sc("&7Przedmiotów: &f") + k.items.size(),
                 "",
-                "&eKliknij, aby edytować.");
+                Util.sc("&eKliknij, aby edytować."));
     }
 
     // ------------------------------------------------------------ edytor zestawu
@@ -193,30 +193,30 @@ public class Gui {
 
     public void openKitEditor(Player p, Kit k) {
         GuiHolder h = new GuiHolder(GuiHolder.Type.ADMIN_KIT, k.id);
-        Inventory inv = create(h, 45, "&8Edycja: " + k.id);
+        Inventory inv = create(h, 45, Util.sc("&8Edycja: ") + k.id);
         decorate(inv);
 
-        inv.setItem(E_PREVIEW, Util.item(Material.ENDER_EYE, "&fPodgląd zestawu", "&7Kliknij, aby zobaczyć podgląd."));
-        inv.setItem(E_MATERIAL, Util.item(k.material, "&fMateriał ikony",
-                "&e● &fAktualny: &e" + k.material.name(), "&e● &fKliknij, aby zmienić."));
-        inv.setItem(E_ITEMS, Util.item(Material.CHEST, "&fZawartość zestawu",
-                "&e● &fIlość przedmiotów: &e" + k.items.size(), "&e● &fKliknij, aby edytować."));
-        inv.setItem(E_SLOT, Util.item(Material.MAP, "&fSlot w menu",
-                "&e● &fAktualny slot: &e" + k.slot, "&e● &fKliknij, aby zmienić."));
+        inv.setItem(E_PREVIEW, Util.item(Material.ENDER_EYE, Util.sc("&fPodgląd zestawu"), Util.sc("&7Kliknij, aby zobaczyć podgląd.")));
+        inv.setItem(E_MATERIAL, Util.item(k.material, Util.sc("&fMateriał ikony"),
+                Util.sc("&e● &fAktualny: &e") + k.material.name(), Util.sc("&e● &fKliknij, aby zmienić.")));
+        inv.setItem(E_ITEMS, Util.item(Material.CHEST, Util.sc("&fZawartość zestawu"),
+                Util.sc("&e● &fIlość przedmiotów: &e") + k.items.size(), Util.sc("&e● &fKliknij, aby edytować.")));
+        inv.setItem(E_SLOT, Util.item(Material.MAP, Util.sc("&fSlot w menu"),
+                Util.sc("&e● &fAktualny slot: &e") + k.slot, Util.sc("&e● &fKliknij, aby zmienić.")));
         String cd = k.cooldown < 0 ? "jednorazowy" : (k.cooldown == 0 ? "brak" : Util.time(k.cooldown));
-        inv.setItem(E_COOLDOWN, Util.item(Material.CLOCK, "&fCooldown",
-                "&e● &fAktualny: &e" + cd, "&e● &fKliknij, aby zmienić (sekundy)."));
-        inv.setItem(E_PERMISSION, Util.item(Material.NAME_TAG, "&fPermisja",
-                "&e● &fAktualna: &e" + (k.permission.isEmpty() ? "brak" : k.permission), "&e● &fKliknij, aby zmienić."));
-        inv.setItem(E_RANK, Util.item(Material.OAK_SIGN, "&fNazwa rangi",
-                "&e● &fAktualna: " + k.rank, "&e● &fKliknij, aby zmienić."));
-        inv.setItem(E_DELETE, Util.item(Material.TNT, "&c&lUsuń zestaw",
-                "&7Kliknij z &fSHIFT&7, aby usunąć."));
-        inv.setItem(E_RESET, Util.item(Material.SNOWBALL, "&eReset cooldownu",
-                "&7Resetuje cooldown tego zestawu", "&7wszystkim graczom."));
+        inv.setItem(E_COOLDOWN, Util.item(Material.CLOCK, Util.sc("&fCooldown"),
+                Util.sc("&e● &fAktualny: &e") + cd, Util.sc("&e● &fKliknij, aby zmienić (sekundy).")));
+        inv.setItem(E_PERMISSION, Util.item(Material.NAME_TAG, Util.sc("&fPermisja"),
+                Util.sc("&e● &fAktualna: &e") + (k.permission.isEmpty() ? Util.sc("brak") : k.permission), Util.sc("&e● &fKliknij, aby zmienić.")));
+        inv.setItem(E_RANK, Util.item(Material.OAK_SIGN, Util.sc("&fNazwa rangi"),
+                Util.sc("&e● &fAktualna: ") + k.rank, Util.sc("&e● &fKliknij, aby zmienić.")));
+        inv.setItem(E_DELETE, Util.item(Material.TNT, Util.sc("&c&lUsuń zestaw"),
+                Util.sc("&7Kliknij z &fSHIFT&7, aby usunąć.")));
+        inv.setItem(E_RESET, Util.item(Material.SNOWBALL, Util.sc("&eReset cooldownu"),
+                Util.sc("&7Resetuje cooldown tego zestawu"), Util.sc("&7wszystkim graczom.")));
         inv.setItem(E_TOGGLE, Util.item(k.enabled ? Material.LIME_DYE : Material.RED_DYE,
-                k.enabled ? "&aZestaw WŁĄCZONY" : "&cZestaw WYŁĄCZONY", "&7Kliknij, aby przełączyć."));
-        inv.setItem(E_BACK, Util.item(Material.BARRIER, "&cPowrót", "&7Wróć do listy zestawów."));
+                k.enabled ? Util.sc("&aZestaw WŁĄCZONY") : Util.sc("&cZestaw WYŁĄCZONY"), Util.sc("&7Kliknij, aby przełączyć.")));
+        inv.setItem(E_BACK, Util.item(Material.BARRIER, Util.sc("&cPowrót"), Util.sc("&7Wróć do listy zestawów.")));
         p.openInventory(inv);
     }
 
@@ -226,13 +226,13 @@ public class Gui {
 
     public void openItemsEditor(Player p, Kit k) {
         GuiHolder h = new GuiHolder(GuiHolder.Type.ITEMS, k.id);
-        Inventory inv = create(h, 54, "&8Zawartość: " + k.id);
+        Inventory inv = create(h, 54, Util.sc("&8Zawartość: ") + k.id);
         for (int i = 0; i < k.items.size() && i < ITEMS_AREA; i++) inv.setItem(i, k.items.get(i).clone());
         ItemStack f = pane(mat(cfg().getString("gui.filler"), Material.GRAY_STAINED_GLASS_PANE));
         for (int i = ITEMS_AREA; i < 54; i++) inv.setItem(i, f);
-        inv.setItem(I_SAVE, Util.item(Material.SLIME_BALL, "&aZapisz", "&7Zapisuje przedmioty zestawu."));
-        inv.setItem(I_CLEAR, Util.item(Material.BARRIER, "&cWyczyść", "&7Usuwa wszystkie przedmioty z zestawu."));
-        inv.setItem(I_BACK, Util.item(Material.REDSTONE, "&cPowrót", "&7Zapisuje i wraca do edytora."));
+        inv.setItem(I_SAVE, Util.item(Material.SLIME_BALL, Util.sc("&aZapisz"), Util.sc("&7Zapisuje przedmioty zestawu.")));
+        inv.setItem(I_CLEAR, Util.item(Material.BARRIER, Util.sc("&cWyczyść"), Util.sc("&7Usuwa wszystkie przedmioty z zestawu.")));
+        inv.setItem(I_BACK, Util.item(Material.REDSTONE, Util.sc("&cPowrót"), Util.sc("&7Zapisuje i wraca do edytora.")));
         p.openInventory(inv);
     }
 
@@ -252,12 +252,12 @@ public class Gui {
 
     public void openMaterialPicker(Player p, Kit k) {
         GuiHolder h = new GuiHolder(GuiHolder.Type.MATERIAL, k.id);
-        Inventory inv = create(h, 27, "&8Materiał: " + k.id);
+        Inventory inv = create(h, 27, Util.sc("&8Materiał: ") + k.id);
         fill(inv);
         inv.setItem(M_ITEM, null);
-        inv.setItem(M_BACK, Util.item(Material.REDSTONE, "&cPowrót", "&7Kliknij, aby wrócić."));
-        inv.setItem(M_SAVE, Util.item(Material.SLIME_BALL, "&aZapisz",
-                "&7Połóż przedmiot na środku,", "&7a potem kliknij, aby zapisać."));
+        inv.setItem(M_BACK, Util.item(Material.REDSTONE, Util.sc("&cPowrót"), Util.sc("&7Kliknij, aby wrócić.")));
+        inv.setItem(M_SAVE, Util.item(Material.SLIME_BALL, Util.sc("&aZapisz"),
+                Util.sc("&7Połóż przedmiot na środku,"), Util.sc("&7a potem kliknij, aby zapisać.")));
         p.openInventory(inv);
     }
 }
