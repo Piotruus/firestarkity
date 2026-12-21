@@ -1,0 +1,46 @@
+name: FireStarKits
+version: '${project.version}'
+main: pl.firestar.kits.FireStarKits
+api-version: '1.20'
+author: FireStar
+description: System zestawow (kitow) z GUI i panelem administracyjnym.
+
+commands:
+  kit:
+    description: Otwiera menu zestawow lub odbiera wybrany zestaw.
+    usage: /kit [nazwa]
+    permission: firestarkits.use
+    permission-message: Nie masz uprawnien do tej komendy!
+    aliases: [kity, zestaw, zestawy]
+  akit:
+    description: Panel administracyjny zestawow.
+    usage: /akit
+    permission: firestarkits.admin
+    permission-message: Nie masz uprawnien do tej komendy!
+    aliases: [adminkit, akity]
+
+permissions:
+  firestarkits.use:
+    description: Dostep do /kit i menu zestawow.
+    default: true
+  firestarkits.admin:
+    description: Panel administracyjny /akit oraz dostep do wszystkich zestawow.
+    default: op
+  firestarkits.bypass:
+    description: Pomijanie cooldownow zestawow.
+    default: false
+  firestarkits.kit.*:
+    description: Dostep do wszystkich zestawow.
+    default: op
+  firestarkits.kit.vip:
+    description: Zestaw VIP.
+    default: false
+  firestarkits.kit.svip:
+    description: Zestaw SVIP.
+    default: false
+  firestarkits.kit.fire:
+    description: Zestaw FIRE.
+    default: false
+  firestarkits.kit.boss:
+    description: Zestaw BOSS.
+    default: false

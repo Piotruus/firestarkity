@@ -1,0 +1,85 @@
+# FireStarKits - konfiguracja
+# Zestawy (itemy, sloty, cooldowny, permisje) edytujesz w grze: /akit
+
+settings:
+  input-timeout-seconds: 60
+  cancel-word: "anuluj"
+
+# Uklad ramki (5 rzedow x 9 znakow). Spacja = wolny slot.
+gui:
+  layout:
+    - "ABLLGLLBA"
+    - "B       B"
+    - "R       R"
+    - "B       B"
+    - "ABLLGLLBA"
+  decorations:
+    A: LIGHT_BLUE_STAINED_GLASS_PANE
+    B: BLUE_STAINED_GLASS_PANE
+    L: LIGHT_GRAY_STAINED_GLASS_PANE
+    G: GRAY_STAINED_GLASS_PANE
+    R: RAIL
+  filler: GRAY_STAINED_GLASS_PANE
+
+menu:
+  title: "&8Zestawy"
+  kit-name: "&fZESTAW &f[%rank%&f]"
+  lore:
+    - ""
+    - "&8× &7Zestaw dostępny dla rangi: &f[%rank%&f]"
+    - ""
+    - "&eKliknij, aby wyświetlić zawartość zestawu."
+  lore-cooldown:
+    - ""
+    - "&cDostępny za: &f%time%"
+  lore-once:
+    - ""
+    - "&cTen zestaw został już odebrany."
+  lore-disabled:
+    - ""
+    - "&cTen zestaw jest wyłączony."
+
+preview:
+  title: "&8Podgląd zestawu"
+  claim-slot: 39
+  back-slot: 41
+  claim-name: "&aKliknij, aby odebrać zestaw"
+  back-name: "&cPowrót"
+  no-rank-name: "&8» &fNie &cposiadasz &fwystarczającej &arangi &faby odebrać &czestaw!"
+
+messages:
+  claimed: "&a✔ &aOdebrano zestaw &f%kit%&a."
+  no-rank: "&c✖ &cNie posiadasz wymaganej rangi do tego zestawu."
+  cooldown: "&c✖ &cTen zestaw możesz odebrać za &f%time%&c."
+  once-used: "&c✖ &cTen zestaw możesz odebrać tylko raz."
+  inventory-full: "&c✖ &cMasz pełny ekwipunek!"
+  kits-disabled: "&c✖ &cZestawy są aktualnie wyłączone!"
+  kit-disabled: "&c✖ &cTen zestaw jest wyłączony."
+  kit-not-found: "&c✖ &cNie znaleziono zestawu &f%kit%&c."
+  player-only: "&cTa komenda jest tylko dla graczy."
+  player-not-found: "&cNie znaleziono gracza &f%player%&c."
+  no-permission: "&cNie masz uprawnień do tej komendy!"
+  created: "&aUtworzono zestaw &f%kit%&a."
+  deleted: "&cUsunięto zestaw &f%kit%&c."
+  already-exists: "&cZestaw &f%kit% &cjuż istnieje."
+  invalid-name: "&cNieprawidłowa nazwa. Użyj małych liter, cyfr i _ (max 24 znaki)."
+  reloaded: "&aPrzeładowano konfigurację i zestawy."
+  enabled-global: "&aWłączono zestawy."
+  disabled-global: "&cWyłączono zestawy."
+  cooldown-reset: "&aZresetowano cooldowny."
+  given: "&aNadano zestaw &f%kit% &agraczowi &f%player%&a."
+  saved: "&aPomyślnie zapisano."
+  invalid-number: "&cTo nie jest prawidłowa liczba."
+  slot-invalid: "&cNieprawidłowy slot. Dozwolony zakres: &f0-44&c."
+  slot-decoration: "&cSlot &f%slot% &cjest zajęty przez ramkę menu."
+  slot-taken: "&cSlot &f%slot% &cjest już zajęty przez zestaw &f%kit%&c."
+  invalid-material: "&cNieznany materiał: &f%value%"
+  shift-to-delete: "&eAby usunąć zestaw, kliknij z wciśniętym &fSHIFT&e."
+  input-cancelled: "&eAnulowano."
+  input-timeout: "&cCzas na wpisanie wartości minął."
+  prompt-create: "&eWpisz nazwę nowego zestawu na czacie (lub &f%cancel% &eaby anulować)."
+  prompt-slot: "&eWpisz numer slotu (0-44) na czacie (lub &f%cancel%&e)."
+  prompt-cooldown: "&eWpisz cooldown w sekundach (0 = brak, -1 = jednorazowy; 3600 = 1h) (lub &f%cancel%&e)."
+  prompt-permission: "&eWpisz permisję (np. firestarkits.kit.vip), &fbrak &eaby zdjąć wymaganie (lub &f%cancel%&e)."
+  prompt-rank: "&eWpisz nazwę rangi wyświetlaną w menu, np. &6SVIP &e(kody &f& &epozwolone) (lub &f%cancel%&e)."
+  usage-akit: "&ePoprawne użycie: /akit [create|delete|edit|give|resetcooldown|reload|on|off]"
